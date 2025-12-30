@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Responsive Login Web</title>
+<style>
+body { margin:0; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:#000; color:#fff; display:flex; justify-content:center; align-items:center; flex-direction:column; height:100vh; text-align:center; padding:10px; position:relative;}
+.screen { display:none; width:100%; max-width:400px;}
+.screen.active { display:block;}
+button { padding:12px 25px; font-size:16px; margin:10px; cursor:pointer; border:none; border-radius:5px; background:rgba(0,123,255,0.9); color:#fff; width:80%; max-width:300px; transition:0.3s;}
+button:hover { background:rgba(0,86,179,0.9);}
+#sosBtn { background:red; }
+input[type="text"] { padding:10px; font-size:16px; width:80%; max-width:300px; border-radius:5px; border:1px solid #ccc; margin-bottom:10px;}
+#userNameDisplay {position:fixed; top:10px; right:10px; font-size:18px; font-weight:bold; color:#00ff00; text-shadow:1px 1px 3px #000; max-width:50%;}
+h1 { font-size:24px; margin-bottom:20px; }
+h2 { font-size:20px; }
+#menuDots { position:fixed; top:10px; left:10px; font-size:28px; cursor:pointer; user-select:none; color:#fff;}
+#dotsOptions { display:none; position:fixed; top:40px; left:10px; background:rgba(0,0,0,0.8); border-radius:5px; z-index:1000; padding:5px;}
+#dotsOptions button { width:150px; margin:5px; padding:10px; background:rgba(0,123,255,0.9); color:#fff; border-radius:5px; }
+
+.storyContent { text-align:left; max-height:300px; overflow-y:auto; padding:10px; background:rgba(255,255,255,0.05); border-radius:5px; margin-bottom:15px; white-space:pre-wrap; line-height:1.5;}
+
+canvas { background: #111; display:block; margin:0 auto; border:2px solid #fff; }
+
+.mobileControls { display:flex; justify-content:center; margin-top:10px; }
+.mobileControls button { width:50px; height:50px; font-size:20px; margin:5px; border-radius:5px; }
+
+@media (max-width:480px){ h1{font-size:20px;} h2{font-size:18px;} button{font-size:18px; padding:14px 25px;} input[type=text]{font-size:18px; padding:12px;} #userNameDisplay{font-size:16px; max-width:70%; top:5px; right:5px;} #menuDots{font-size:24px; top:5px; left:5px;} #dotsOptions button{width:120px;} .storyContent{max-height:200px;} canvas{width:100%;} }
+</style>
+</head>
+<body>
+
+<div id="userNameDisplay"></div>
+<div id="menuDots">⋮</div>
+<div id="dotsOptions">
+  <button id="refreshBtn">Refresh</button>
+  <button id="mainMenuBtn">Menu Utama</button>
+</div>
+
+<!-- Login Screen -->
+<div id="loginContainer" class="screen active">
+<h1>Welcome to our website</h1>
+<button id="loginBtn">Login</button>
+</div>
+
+<!-- Name input -->
+<div id="nameScreen" class="screen">
+<h2>Enter your name</h2>
+<input type="text" id="nameInput" placeholder="Your Name">
+<br>
+<button id="submitNameBtn">Submit</button>
+</div>
+
+<!-- Main menu -->
+<div id="menuScreen" class="screen">
+<h2>Choose an option</h2>
+<button id="goBtn">Go</button>
+<button id="infoBtn">Info</button>
+<button id="searchBtn">Search</button>
+<button id="storyBtn">Story</button>
+<button id="sosBtn">SOS</button>
+<button id="miniGameBtn">Mini Games</button>
+</div>
+
+<!-- Info screen -->
+<div id="infoScreen" class="screen">
+<button id="backBtn">Back to Menu</button>
+<div id="infoDisplay"></div>
+</div>
+
+<!-- Story screens -->
+<div id="story1Screen" class="screen">
+<h2>The Last Letter</h2>
+<div class="storyContent">Lila sat by the window, watching the rain streak down the glass...</div>
+<button id="nextStoryBtn">Next Story</button>
+<button class="backToMenuFromStoryBtn">Back to Menu</button>
+</div>
+
+<div id="story2Screen" class="screen">
+<h2>Empty Swing</h2>
+<div class="storyContent">Every afternoon, Emma walked to the old park near her house...</div>
+<button id="prevStoryBtn">Previous Story</button>
+<button id="nextStoryFrom2Btn">Next Story</button>
+<button class="backToMenuFromStoryBtn">Back to Menu</button>
+</div>
+
+<div id="story3Screen" class="screen">
+<h2>The Magical Adventure in Rainbow Forest</h2>
+<div class="storyContent">Once upon a time, in a small village surrounded by hills...</div>
+<button id="prevStoryFrom3Btn">Previous Story</button>
+<button class="backToMenuFromStoryBtn">Back to Menu</button>
+</div>
+
+<!-- Wait screen -->
+<div id="waitScreen" class="screen">
+<h2>Please wait 1 minute...</h2>
+<div id="timerDisplay" style="font-size:20px; margin-top:10px;"></div>
+</div>
+
+<!-- Final options -->
+<div id="finalScreen" class="screen">
+<h2>Choose your next action</h2>
+<button id="goGoogleBtn">Go to Google</button>
+<button id="goEnglishBtn">Go Search English</button>
+</div>
+
+<!-- Search -->
+<div id="searchScreen" class="screen">
+<h2>Enter YouTube or Photo Link</h2>
+<input type="text" id="searchInput" placeholder="Paste link here">
+<div>
+<button id="openLinkBtn">Open</button>
+<button id="exitSearchBtn">Exit</button>
+</div>
+</div>
+
+<!-- Mini Game -->
+<div id="miniGameScreen" class="screen">
+<h2>Mini Game: Car Dodge</h2>
+<canvas id="gameCanvas" width="300" height="500"></canvas>
+<div id="scoreDisplay" style="margin-top:10px;">Score: 0</div>
+<div class="mobileControls">
+<button id="leftBtn">◀</button>
+<button id="rightBtn">▶</button>
+</div>
+<button id="exitMiniGameBtn">Exit Mini Game</button>
+</div>
+
+<script>
+let userLoggedIn=false;
+
+// Elements
+const loginBtn=document.getElementById('loginBtn');
+const loginContainer=document.getElementById('loginContainer');
+const nameScreen=document.getElementById('nameScreen');
+const nameInput=document.getElementById('nameInput');
+const submitNameBtn=document.getElementById('submitNameBtn');
+const userNameDisplay=document.getElementById('userNameDisplay');
+
+const menuScreen=document.getElementById('menuScreen');
+const infoScreen=document.getElementById('infoScreen');
+const infoBtn=document.getElementById('infoBtn');
+const goBtn=document.getElementById('goBtn');
+const infoDisplay=document.getElementById('infoDisplay');
+const backBtn=document.getElementById('backBtn');
+
+const storyBtn=document.getElementById('storyBtn');
+const story1Screen=document.getElementById('story1Screen');
+const story2Screen=document.getElementById('story2Screen');
+const story3Screen=document.getElementById('story3Screen');
+const nextStoryBtn=document.getElementById('nextStoryBtn');
+const nextStoryFrom2Btn=document.getElementById('nextStoryFrom2Btn');
+const prevStoryBtn=document.getElementById('prevStoryBtn');
+const prevStoryFrom3Btn=document.getElementById('prevStoryFrom3Btn');
+const backStoryBtns=document.querySelectorAll('.backToMenuFromStoryBtn');
+
+const waitScreen=document.getElementById('waitScreen');
+const timerDisplay=document.getElementById('timerDisplay');
+const finalScreen=document.getElementById('finalScreen');
+const goGoogleBtn=document.getElementById('goGoogleBtn');
+const goEnglishBtn=document.getElementById('goEnglishBtn');
+
+const searchBtn=document.getElementById('searchBtn');
+const searchScreen=document.getElementById('searchScreen');
+const searchInput=document.getElementById('searchInput');
+const openLinkBtn=document.getElementById('openLinkBtn');
+const exitSearchBtn=document.getElementById('exitSearchBtn');
+
+const sosBtn=document.getElementById('sosBtn');
+const miniGameBtn=document.getElementById('miniGameBtn');
+const miniGameScreen=document.getElementById('miniGameScreen');
+const exitMiniGameBtn=document.getElementById('exitMiniGameBtn');
+const canvas=document.getElementById('gameCanvas');
+const ctx=canvas.getContext('2d');
+const scoreDisplay=document.getElementById('scoreDisplay');
+const leftBtn=document.getElementById('leftBtn');
+const rightBtn=document.getElementById('rightBtn');
+
+const menuDots=document.getElementById('menuDots');
+const dotsOptions=document.getElementById('dotsOptions');
+const refreshBtn=document.getElementById('refreshBtn');
+const mainMenuBtn=document.getElementById('mainMenuBtn');
+
+// Login
+loginBtn.addEventListener('click',()=>{ if(userLoggedIn) alert("Already logged in!"); else { loginContainer.classList.remove('active'); nameScreen.classList.add('active'); }});
+submitNameBtn.addEventListener('click',()=>{ const name=nameInput.value.trim(); if(name){ userNameDisplay.textContent=`Welcome, ${name}`; nameScreen.classList.remove('active'); menuScreen.classList.add('active'); userLoggedIn=true; } else alert("Enter your name."); });
+
+// Info
+infoBtn.addEventListener('click',()=>{ menuScreen.classList.remove('active'); infoScreen.classList.add('active'); infoDisplay.innerHTML=`<strong>Device Info:</strong><br>Platform: ${navigator.platform}<br>Browser: ${navigator.userAgent}<br>Language: ${navigator.language}<br>Online: ${navigator.onLine}`; });
+backBtn.addEventListener('click',()=>{ infoScreen.classList.remove('active'); menuScreen.classList.add('active'); });
+
+// Story navigation
+storyBtn.addEventListener('click',()=>{ menuScreen.classList.remove('active'); story1Screen.classList.add('active'); });
+nextStoryBtn.addEventListener('click',()=>{ story1Screen.classList.remove('active'); story2Screen.classList.add('active'); });
+prevStoryBtn.addEventListener('click',()=>{ story2Screen.classList.remove('active'); story1Screen.classList.add('active'); });
+nextStoryFrom2Btn.addEventListener('click',()=>{ story2Screen.classList.remove('active'); story3Screen.classList.add('active'); });
+prevStoryFrom3Btn.addEventListener('click',()=>{ story3Screen.classList.remove('active'); story2Screen.classList.add('active'); });
+backStoryBtns.forEach(btn=>btn.addEventListener('click',()=>{ story1Screen.classList.remove('active'); story2Screen.classList.remove('active'); story3Screen.classList.remove('active'); menuScreen.classList.add('active'); }));
+
+// Go button
+goBtn.addEventListener('click',()=>{ menuScreen.classList.remove('active'); waitScreen.classList.add('active'); let t=60; timerDisplay.textContent=`${t} seconds`; const timer=setInterval(()=>{ t--; timerDisplay.textContent=`${t} seconds`; if(t<=0){ clearInterval(timer); waitScreen.classList.remove('active'); finalScreen.classList.add('active'); } },1000); });
+goGoogleBtn.addEventListener('click',()=>{ window.open("https://www.google.com","_blank"); });
+goEnglishBtn.addEventListener('click',()=>{ window.open("https://www.google.com/search?q=English","_blank"); });
+
+// Search
+searchBtn.addEventListener('click',()=>{ menuScreen.classList.remove('active'); searchScreen.classList.add('active'); searchInput.value=''; });
+openLinkBtn.addEventListener('click',()=>{ const url=searchInput.value.trim(); if(url) window.open(url,"_blank"); else alert("Enter a valid link."); });
+exitSearchBtn.addEventListener('click',()=>{ searchScreen.classList.remove('active'); menuScreen.classList.add('active'); });
+
+// SOS
+sosBtn.addEventListener('click',()=>{ window.location.href="tel:"; });
+
+// Mini Game
+let gameInterval, player, enemies=[], score=0, speed=2, maxEnemies=6;
+miniGameBtn.addEventListener('click',()=>{ menuScreen.classList.remove('active'); miniGameScreen.classList.add('active'); startGame(); });
+exitMiniGameBtn.addEventListener('click',()=>{ miniGameScreen.classList.remove('active'); stopGame(); menuScreen.classList.add('active'); });
+
+function startGame(){
+  player={x:canvas.width/2-15, y:canvas.height-40, w:30, h:50};
+  enemies=[];
+  score=0;
+  speed=2;
+  document.addEventListener('keydown',movePlayer);
+  leftBtn.addEventListener('click',()=>{ if(player.x>0) player.x-=15; });
+  rightBtn.addEventListener('click',()=>{ if(player.x+player.w<canvas.width) player.x+=15; });
+  gameInterval=setInterval(gameLoop,20);
+}
+function stopGame(){ clearInterval(gameInterval); document.removeEventListener('keydown',movePlayer); }
+
+function movePlayer(e){
+  if(e.key==='ArrowLeft'&&player.x>0) player.x-=10;
+  if(e.key==='ArrowRight'&&player.x+player.w<canvas.width) player.x+=10;
+}
+
+function gameLoop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='lime';
+  ctx.fillRect(player.x,player.y,player.w,player.h);
+  while(enemies.length<maxEnemies){
+    enemies.push({x:Math.random()*(canvas.width-30), y:-50, w:30, h:50});
+  }
+  for(let i=enemies.length-1;i>=0;i--){
+    enemies[i].y+=speed;
+    ctx.fillStyle='red';
+    ctx.fillRect(enemies[i].x,enemies[i].y,enemies[i].w,enemies[i].h);
+    if(enemies[i].y+enemies[i].h>=player.y && enemies[i].x<player.x+player.w && enemies[i].x+enemies[i].w>player.x){
+      alert("Game Over! Score: "+score);
+      stopGame(); miniGameScreen.classList.remove('active'); menuScreen.classList.add('active'); return;
+    }
+    if(enemies[i].y>canvas.height){ enemies[i].y=-50; enemies[i].x=Math.random()*(canvas.width-30); score++; speed+=0.05; scoreDisplay.textContent='Score: '+score; }
+  }
+}
+
+// Titik tiga menu
+menuDots.addEventListener('click',()=>{ dotsOptions.style.display=dotsOptions.style.display==='block'?'none':'block'; });
+refreshBtn.addEventListener('click',()=>{ location.reload(); });
+mainMenuBtn.addEventListener('click',()=>{ dotsOptions.style.display='none'; document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); menuScreen.classList.add('active'); });
+document.addEventListener('click',e=>{ if(!menuDots.contains(e.target)&&!dotsOptions.contains(e.target)){dotsOptions.style.display='none'; }});
+</script>
+</body>
+</html>
